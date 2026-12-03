@@ -6,6 +6,11 @@ on:
       - published
   workflow_dispatch:
 
+permissions:
+  contents: read
+  # npm trusted publishing: no NPM_TOKEN is used or required.
+  id-token: write
+
 jobs:
   build:
     strategy:
@@ -48,7 +53,18 @@ jobs:
       - if: ${{ steps.cache-build.outputs.cache-hit != 'true' }}
         run: npm run build:prod # Replace with your build command
       - run: npm run test:all
-      - run: npm publish --access public
-        env:
-          GITHUB_TOKEN: ${{ secrets.CONSECUTIVE_ACTION_TRIGGER }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Prepare trusted publishing
+        # The tracked .npmrc authenticates with ${NPM_TOKEN}; the release has no
+        # token, so remove it to let npm use OIDC trusted publishing. The
+        # checkout is disposable, so this does not affect the repository.
+        run: |
+          rm -f .npmrc
+          npm install --global npm@11.15.0
+      - run: npm publish --access public --provenance
+
+  # Notify the meta repository (decaf-ts/decaf-ts) that this module was
+  # published, so the multi-module release chain can update dependents.
+  publish-event:
+    needs: build
+    uses: decaf-ts/reusable-actions/.github/workflows/multi-module-publish-event.yaml@master
+    secrets: inherit
