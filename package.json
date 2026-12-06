@@ -124,7 +124,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@decaf-ts/logging": "latest",
+    "@decaf-ts/logging": "^1.0.0",
     "@decaf-ts/utils": "^2.3.0",
     "commander": "^13.1.0",
     "express": "^5.1.0",
@@ -142,6 +142,8 @@
     "glob": "^14.0.7",
     "minimatch": "^11.0.10",
     "test-exclude": "7.0.1",
-    "serialize-javascript": "^7.0.3"
+    "serialize-javascript": "^7.0.3",
+    "@decaf-ts/logging": "$@decaf-ts/logging",
+    "@decaf-ts/utils": "$@decaf-ts/utils"
   }
 }
