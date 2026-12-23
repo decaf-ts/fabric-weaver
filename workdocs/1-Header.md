@@ -1,4 +1,5 @@
-[![Banner](./workdocs/assets/Banner.png)](https://decaf-ts.github.io/ts-workspace/)
-## Typescript Template
+[![Banner](./workdocs/assets/Banner.png)](https://decaf-ts.github.io/fabric-weaver/)
+## Fabric Weaver
 
-This repository is meant to provide an enterprise template for any standard Typescript project
+TypeScript and CLI toolkit for bootstrapping and operating Hyperledger Fabric networks: Fabric CA,
+orderers, peers, channels, chaincode lifecycle and Docker Compose generation.
